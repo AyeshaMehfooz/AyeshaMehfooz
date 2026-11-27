@@ -1,32 +1,109 @@
-import paramiko
-import os
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ayesha Mehfooz - Information Security Student Portfolio" />
+    <meta name="author" content="Ayesha Mehfooz" />
+    <title>Ayesha Mehfooz - Portfolio</title>
+    <link rel="stylesheet" href="src/css/style.css" />
+    <link rel="stylesheet" href="src/css/utilities.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header id="header">
+      <div class="container">
+        <nav id="main-nav">
+          <h1 id="logo">
+            <a href="#"><h3>Ayesha Mehfooz</h3></a>
+          </h1>
+          <ul class="nav-menu">
+            <li><a class="nav-link" href="#projects">PROJECTS</a></li>
+            <li><a class="nav-link" href="#contact">CONTACT</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
-def secure_file_transfer(host, username, password, local_file, remote_path):
-    print(f"Connecting to {host}...")
-    
-    try:
-        # Create SSH client
-        ssh = paramiko.SSHClient()
-        ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-        
-        # Connect
-        ssh.connect(hostname=host, username=username, password=password)
-        print("Connection successful!")
-        
-        # Create SFTP session
-        sftp = ssh.open_sftp()
-        
-        # Transfer file
-        print(f"Transferring {local_file} to {remote_path}...")
-        sftp.put(local_file, remote_path)
-        print("File transferred successfully!")
-        
-        sftp.close()
-        ssh.close()
-        
-    except Exception as e:
-        print(f"An error occurred: {e}")
+    <main>
+      <section id="hero">
+        <div class="container">
+          <div class="hero-content">
+            <!-- The avatar is pulling from the src folder -->
+            <img class="profile-image" src="src/assets/profile-image.png" alt="Ayesha Mehfooz" />
+            
+            <h1>Hi I'm Ayesha Mehfooz</h1>
+            <h2>Information Security</h2>
+            <h2>Student at NUST.</h2>
+            <p>
+              I am an Information Security student at NUST with a passion for cybersecurity, networking, and cloud infrastructure. I love learning new technologies and building secure systems.
+            </p>
+            <a href="mailto:amehfooz.beis25mcs@student.nust.edu.pk" class="btn btn-secondary">Connect With Me</a>
+          </div>
+        </div>
+      </section>
 
-if __name__ == "__main__":
-    # Example usage (these would be filled with real data)
-    secure_file_transfer("192.168.1.1", "admin", "password", "local.txt", "/tmp/remote.txt")
+      <section id="projects">
+        <div class="container">
+          <h2 class="section-title">Projects</h2>
+          <div class="project">
+            <!-- Project 1 -->
+            <div class="card">
+              <div class="project-info">
+                <div class="project-bio">
+                  <h3>Password Checker</h3>
+                  <p>Python</p>
+                </div>
+                <div class="project-link">
+                  <a href="https://github.com/AyeshaMehfooz/password-Checker" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="card">
+              <div class="project-info">
+                <div class="project-bio">
+                  <h3>Network Analysis</h3>
+                  <p>Wireshark, Python</p>
+                </div>
+                <div class="project-link">
+                  <a href="https://github.com/AyeshaMehfooz/Network-Analysis" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="card">
+              <div class="project-info">
+                <div class="project-bio">
+                  <h3>Secure File Transfer</h3>
+                  <p>SSH, Linux</p>
+                </div>
+                <div class="project-link">
+                  <a href="https://github.com/AyeshaMehfooz/secure-file-transfer" target="_blank"><i class="fab fa-github"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="container">
+        <div class="footer-content">
+          <h2>Ayesha Mehfooz</h2>
+          <p>Information Security Student</p>
+          <a href="mailto:amehfooz.beis25mcs@student.nust.edu.pk">amehfooz.beis25mcs@student.nust.edu.pk</a>
+          <div class="social">
+            <a href="https://github.com/AyeshaMehfooz" target="_blank"><i class="fab fa-github fa-2x"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
